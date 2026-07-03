@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicios de Repaso Primer Parcial 2.0 — Análisis Matemático I</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2244;--blue:#1d6fcc;--blue2:#2d82e6;--sky:#38bdf8;
+  --teal:#0ea5e9;--bg:#eef6ff;--bg2:#f8fbff;--white:#ffffff;
+  --g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g300:#cbd5e1;
+  --g500:#64748b;--g600:#475569;--g700:#334155;--g800:#1e293b;
+  --ok:#059669;--ok-bg:#d1fae5;--warn:#d97706;--warn-bg:#fef3c7;
+  --err:#dc2626;--err-bg:#fee2e2;--hint:#7c3aed;--hint-bg:#ede9fe;
+  --r:10px;--rl:16px;
+  --sh:0 4px 6px -1px rgba(0,0,0,.08),0 2px 4px -1px rgba(0,0,0,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--g800);min-height:100vh;font-size:16px;line-height:1.65}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.2}
+code,.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── LANDING ─────────────────────────────── */
+#landing{
+  background:linear-gradient(135deg,#0f2244 0%,#1a5dac 55%,#0ea5e9 100%);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:48px 20px;text-align:center;position:relative;overflow:hidden
+}
+#landing::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 65% 25%,rgba(56,189,248,.18) 0%,transparent 65%);
+  pointer-events:none
+}
+.lnd-inner{position:relative;z-index:1;max-width:740px}
+.lnd-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  color:#bfdbfe;padding:6px 18px;border-radius:50px;font-size:13px;font-weight:600;
+  letter-spacing:.05em;margin-bottom:24px
+}
+.lnd-title{font-family:'Fraunces',Georgia,serif;color:#fff;font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:12px}
+.lnd-sub{color:#bfdbfe;font-size:1.05rem;margin-bottom:36px;max-width:580px;margin-left:auto;margin-right:auto}
+.ex-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:38px}
+.ex-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#e0f2fe;padding:16px 20px;border-radius:var(--rl);
+  text-align:left;cursor:pointer;transition:all .22s;min-width:190px;max-width:210px
+}
+.ex-card:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45);transform:translateY(-3px)}
+.ex-card-num{font-size:11px;font-weight:700;color:#7dd3fc;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.ex-card-title{font-size:13px;font-weight:600;line-height:1.35}
+.btn-start{
+  background:#fff;color:var(--navy);padding:15px 48px;border:none;border-radius:50px;
+  font-size:1.05rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 8px 30px rgba(0,0,0,.2);transition:all .25s;display:inline-flex;align-items:center;gap:9px
+}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.prof-credit{margin-top:36px;color:rgba(255,255,255,.45);font-size:12px}
+
+/* ── PROGRESS BAR ─────────────────────────── */
+.pbar{background:var(--navy);padding:10px 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none}
+.pbar-inner{max-width:980px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pbar-brand{color:#7dd3fc;font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.pbar-home{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#e0f2fe;padding:5px 14px;border-radius:50px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;white-space:nowrap
+}
+.pbar-home:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);transform:translateY(-1px)}
+.pbar-sep{color:rgba(255,255,255,.2);font-size:18px}
+.pbar-stages{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+.ps{display:flex;align-items:center;gap:6px;padding:5px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.12);color:#94a3b8;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.04)}
+.ps.active{background:rgba(29,111,204,.55);border-color:var(--blue2);color:#bfdbfe}
+.ps.done{background:rgba(5,150,105,.22);border-color:#10b981;color:#6ee7b7}
+.ps-n{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.ps.active .ps-n{background:var(--blue2);color:#fff}
+.ps.done .ps-n{background:#10b981;color:#fff}
+
+/* ── PAGES ────────────────────────────────── */
+.page{display:none}
+.page.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── LAYOUT ──────────────────────────────── */
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+
+/* ── STAGE HEADER ─────────────────────────── */
+.stage-hdr{margin-bottom:28px}
+.stage-badge{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#bfdbfe;padding:5px 15px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.stage-title{font-size:clamp(1.4rem,3vw,2rem);color:var(--navy);margin-bottom:6px}
+.stage-desc{color:var(--g600);font-size:15px;max-width:700px}
+
+/* ── CARD ─────────────────────────────────── */
+.card{background:var(--white);border-radius:var(--rl);box-shadow:var(--sh);border:1px solid var(--g200);padding:24px;margin-bottom:20px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--g100)}
+.card-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ci-enunciado{background:#e0f2fe;color:var(--teal)}
+.ci-paso{background:#ede9fe;color:var(--hint)}
+.ci-resultado{background:#d1fae5;color:var(--ok)}
+.ci-grafico{background:#fef3c7;color:var(--warn)}
+.card-head h3{font-size:1.1rem;color:var(--navy);margin:0}
+
+/* ── ENUNCIADO ────────────────────────────── */
+.enunciado-box{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1.5px solid #bfdbfe;border-radius:var(--rl);padding:20px 24px;margin-bottom:6px}
+.enunciado-box p{color:var(--g700);margin-bottom:6px;font-size:15px}
+.enunciado-box p:last-child{margin-bottom:0}
+
+/* ── FRACCIÓN VISUAL ──────────────────────── */
+.frac-wrap{
+  background:var(--navy);border-radius:var(--rl);
+  padding:20px 36px;text-align:center;margin:14px 0;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:#e0f2fe
+}
+.frac-wrap .eq-label{color:#7dd3fc;font-size:1.1rem;margin:0 10px}
+.frac{display:inline-grid;grid-template-columns:1fr;font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:#e0f2fe;vertical-align:middle}
+.frac .num{padding:4px 22px 8px;border-bottom:2.5px solid #7dd3fc;line-height:1.3;white-space:nowrap;text-align:center}
+.frac .den{padding:8px 22px 4px;line-height:1.3;white-space:nowrap;text-align:center}
+
+/* Fracción pequeña para usar dentro de texto/pasos */
+.frac-sm{display:inline-grid;grid-template-columns:1fr;font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--navy);vertical-align:middle;margin:0 4px}
+.frac-sm .num{padding:2px 10px 4px;border-bottom:2px solid var(--navy);line-height:1.2;white-space:nowrap;text-align:center}
+.frac-sm .den{padding:4px 10px 2px;line-height:1.2;white-space:nowrap;text-align:center}
+
+/* ── RAÍZ CUADRADA con vínculo (overline) sobre todo el radicando ── */
+.sqrt{display:inline-flex;align-items:flex-start;vertical-align:middle;white-space:nowrap}
+.sqrt::before{content:'√';font-family:'JetBrains Mono',monospace;font-size:1.25em;line-height:.95;margin-right:1px;transform:translateY(-.04em)}
+.sqrt > .rad{border-top:2px solid currentColor;padding:2px 4px 0 2px;line-height:1.35}
+
+/* ── PASOS ACORDEÓN ───────────────────────── */
+.paso-container{margin-bottom:10px}
+.paso-btn{width:100%;text-align:left;padding:14px 18px;background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--r);font-family:'Outfit',sans-serif;cursor:pointer;transition:all .22s;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.paso-btn:hover{border-color:var(--blue);background:#f0f7ff}
+.paso-btn.open{border-color:var(--hint);background:var(--hint-bg);border-radius:var(--r) var(--r) 0 0;border-bottom-color:transparent}
+.paso-btn-left{display:flex;align-items:center;gap:12px}
+.paso-num{width:28px;height:28px;border-radius:50%;background:var(--hint);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.paso-title{font-size:15px;font-weight:600;color:var(--navy)}
+.paso-subtitle{font-size:12px;color:var(--g500);margin-top:2px}
+.paso-chevron{color:var(--g500);font-size:18px;transition:transform .22s;flex-shrink:0}
+.paso-btn.open .paso-chevron{transform:rotate(180deg)}
+.paso-body{background:#faf9ff;border:1.5px solid var(--hint);border-top:none;border-radius:0 0 var(--r) var(--r);padding:20px 22px;display:none;animation:slideDown .22s ease}
+.paso-body.visible{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ── MATEMÁTICA ───────────────────────────── */
+.math-line{background:var(--white);border:1px solid var(--g200);border-left:4px solid var(--hint);border-radius:0 var(--r) var(--r) 0;padding:12px 18px;font-family:'JetBrains Mono',monospace;font-size:.97rem;color:var(--navy);margin:10px 0}
+.math-line.ok{border-left-color:var(--ok);background:#f0fdf4}
+.math-line.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.math-line.blue{border-left-color:var(--blue);background:#eff6ff}
+.math-line.err{border-left-color:var(--err);background:var(--err-bg)}
+
+.math-derive{display:flex;flex-direction:column;gap:0;background:var(--g50);border-radius:var(--r);border:1px solid var(--g200);margin:10px 0;overflow:hidden}
+.step{display:flex;align-items:flex-start;gap:10px;font-size:14px;padding:9px 14px;border-bottom:1px solid var(--g100)}
+.step:last-child{border-bottom:none}
+.step-eq{font-family:'JetBrains Mono',monospace;color:var(--navy);font-size:.9rem;min-width:240px;flex-shrink:0}
+.step-why{color:var(--g600);font-size:13px;font-style:italic;padding-top:1px}
+
+.justif-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--r);padding:12px 16px;margin:10px 0;font-size:14px;color:#1e40af;display:flex;gap:10px}
+.justif-box.green{background:var(--ok-bg);border-color:#a7f3d0;color:#065f46}
+.justif-box.yellow{background:var(--warn-bg);border-color:#fde68a;color:#92400e}
+.justif-box.purple{background:var(--hint-bg);border-color:#c4b5fd;color:#4c1d95}
+.justif-box.red{background:var(--err-bg);border-color:#fca5a5;color:#7f1d1d}
+.jb-icon{flex-shrink:0;font-size:17px}
+p.para{font-size:14px;color:var(--g700);margin:8px 0}
+
+/* ── DIVISIÓN POLINÓMICA VISUAL ───────────── */
+.div-poli{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:18px 22px;margin:12px 0;font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--navy)}
+.div-poli .dp-row{display:flex;align-items:baseline;gap:8px;padding:4px 0}
+.div-poli .dp-label{color:var(--g500);font-size:12px;min-width:80px;flex-shrink:0}
+.div-poli .dp-val{color:var(--navy)}
+.div-poli .dp-sep{border-top:2px solid var(--navy);margin:6px 0}
+.div-poli .dp-result{color:var(--ok);font-weight:600}
+
+/* ── TABLA DE SIGNOS ──────────────────────── */
+.sign-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;font-family:'JetBrains Mono',monospace}
+.sign-table th{background:var(--navy);color:#bfdbfe;padding:8px 12px;text-align:center;font-size:11px;letter-spacing:.04em}
+.sign-table td{padding:8px 12px;border:1px solid var(--g200);text-align:center}
+.sign-table .pos{color:var(--ok);font-weight:700;background:#f0fdf4}
+.sign-table .neg{color:var(--err);font-weight:700;background:#fef2f2}
+.sign-table .zer{color:var(--warn);font-weight:700;background:var(--warn-bg)}
+.sign-table .row-fn{background:var(--g50)}
+
+/* ── INTERVALOS VISUALES ──────────────────── */
+.interval-strip{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.int-item{padding:7px 16px;border-radius:50px;font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace;border:1.5px solid transparent}
+.int-pos{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.int-neg{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.int-zero{background:var(--g100);color:var(--g700);border-color:var(--g300)}
+.int-dom{background:#eff6ff;color:#1e40af;border-color:#93c5fd}
+.int-av{background:var(--warn-bg);color:#92400e;border-color:#fcd34d}
+
+/* ── RESULTADO TABLE ──────────────────────── */
+.result-table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.result-table th{background:var(--navy);color:#bfdbfe;padding:10px 16px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.04em}
+.result-table td{padding:10px 16px;border-bottom:1px solid var(--g200);vertical-align:top}
+.result-table tr:last-child td{border-bottom:none}
+.result-table tr:nth-child(even) td{background:var(--g50)}
+.result-table td:first-child{font-weight:700;color:var(--navy);width:210px}
+.result-table td:last-child{font-family:'JetBrains Mono',monospace;font-size:.9rem}
+
+/* ── CANVAS GRAPH ─────────────────────────── */
+.canvas-wrap{background:var(--bg2);border-radius:var(--r);border:1px solid var(--g200);overflow:hidden;position:relative}
+canvas{display:block;width:100%;height:auto}
+
+/* ── NAV FOOTER ───────────────────────────── */
+.nav-footer{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--g200);flex-wrap:wrap;gap:12px;margin-top:10px}
+.btn{padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;border:none;display:inline-flex;align-items:center;gap:7px}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-secondary{background:var(--g100);color:var(--g700);border:1.5px solid var(--g200)}
+.btn-secondary:hover{background:var(--g200)}
+.btn-next{background:var(--navy);color:#bfdbfe;padding:13px 36px;border-radius:50px;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .25s;display:inline-flex;align-items:center;gap:9px}
+.btn-next:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+
+/* ── CIERRE ────────────────────────────────── */
+.cierre-hero{background:linear-gradient(135deg,#0f2244,#1a5dac,#0ea5e9);border-radius:var(--rl);padding:48px;text-align:center;color:#fff;margin-bottom:24px}
+.cierre-hero h2{color:#fff;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}
+.cierre-hero p{color:#bfdbfe;font-size:15px;max-width:520px;margin:0 auto 24px}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:28px}
+.check-item{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--rl);padding:18px;text-align:center}
+.check-item .ci-em{font-size:28px;margin-bottom:8px}
+.check-item p{color:#e0f2fe;font-size:13px;font-weight:600}
+.ideas-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.idea-item{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;background:linear-gradient(90deg,#eff6ff,var(--white));border:1px solid #bfdbfe;border-radius:var(--r);font-size:14px;color:var(--g700)}
+.idea-b{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+/* ── FOOTER ─────────────────────────────────── */
+.footer-bar{background:var(--navy);color:#475569;text-align:center;padding:14px 20px;font-size:12px;letter-spacing:.03em;display:none}
+.footer-bar span{color:#7dd3fc}
+
+@media(max-width:640px){
+  .card{padding:16px}.paso-body{padding:14px}.step-eq{min-width:160px;font-size:.82rem}
+  .cierre-hero{padding:28px 18px}.frac-wrap{padding:16px 20px;font-size:1rem}
+  .frac .num,.frac .den{padding-left:12px;padding-right:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ LANDING ══════ -->
+<div id="landing">
+  <div class="lnd-inner">
+    <div class="lnd-badge">📐 Análisis Matemático I · Primer Parcial</div>
+    <h1 class="lnd-title">Ejercicios de Repaso<br>Primer Parcial 2.0</h1>
+    <p class="lnd-sub">Resolución paso a paso con justificación completa de cada proceso. Desplegá cada paso para ver el desarrollo.</p>
+    <div class="ex-cards">
+      <div class="ex-card" onclick="goTo('pg-ej1')">
+        <div class="ex-card-num">⬡ Ejercicio 1</div>
+        <div class="ex-card-title">Conjunto con doble condición y valor absoluto</div>
+      </div>
+      <div class="ex-card" onclick="goTo('pg-ej2')">
+        <div class="ex-card-num">⬡ Ejercicio 2</div>
+        <div class="ex-card-title">Dominio de función con raíz cuadrada</div>
+      </div>
+      <div class="ex-card" onclick="goTo('pg-ej3')">
+        <div class="ex-card-num">⬡ Ejercicio 3</div>
+        <div class="ex-card-title">Función racional cúbica: intersecciones y asíntotas</div>
+      </div>
+      <div class="ex-card" onclick="goTo('pg-ej4')">
+        <div class="ex-card-num">⬡ Ejercicio 4</div>
+        <div class="ex-card-title">Función racional: todas las asíntotas posibles</div>
+      </div>
+      <div class="ex-card" onclick="goTo('pg-ej5')">
+        <div class="ex-card-num">⬡ Ejercicio 5</div>
+        <div class="ex-card-title">Polinómica grado 4: imagen, positividad y negatividad</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="goTo('pg-ej1')">🚀 Comenzar desde el Ejercicio 1</button>
+    <p class="prof-credit">I·N·S·P·T &nbsp;·&nbsp; Prof. Ariel Cardozo &nbsp;·&nbsp; Prof. Pablo Mosquera</p>
+  </div>
+</div>
+
+<!-- ══════ PROGRESS BAR ══════ -->
+<div class="pbar" id="pbar">
+  <div class="pbar-inner">
+    <button class="pbar-home" onclick="goTo('landing')">🏠 Inicio</button>
+    <span class="pbar-brand">I·N·S·P·T</span>
+    <span class="pbar-sep">|</span>
+    <div class="pbar-stages">
+      <div class="ps active" id="ps1" onclick="goTo('pg-ej1')"><span class="ps-n">1</span><span>Valor Absoluto</span></div>
+      <div class="ps" id="ps2" onclick="goTo('pg-ej2')"><span class="ps-n">2</span><span>Dominio Raíz</span></div>
+      <div class="ps" id="ps3" onclick="goTo('pg-ej3')"><span class="ps-n">3</span><span>Función Cúbica</span></div>
+      <div class="ps" id="ps4" onclick="goTo('pg-ej4')"><span class="ps-n">4</span><span>Asíntotas</span></div>
+      <div class="ps" id="ps5" onclick="goTo('pg-ej5')"><span class="ps-n">5</span><span>Positiv./Negat.</span></div>
+      <div class="ps" id="ps6" onclick="goTo('pg-cierre')"><span class="ps-n">✓</span><span>Cierre</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EJERCICIO 1 — DOBLE CONDICIÓN VALOR ABSOLUTO
+══════════════════════════════════════════ -->
+<div id="pg-ej1" class="page">
+<div class="wrap">
+  <div class="stage-hdr">
+    <div class="stage-badge">⬡ Ejercicio 1 de 5</div>
+    <h2 class="stage-title">Conjuntos con Doble Condición y Valor Absoluto</h2>
+    <p class="stage-desc">Expresar el conjunto A como intervalo y, si es posible, como entorno.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-enunciado">📋</div><h3>Enunciado</h3></div>
+    <div class="enunciado-box">
+      <p>Expresar el siguiente conjunto como intervalo y, si es posible, como entorno:</p>
+      <div class="frac-wrap" style="font-size:1.15rem;letter-spacing:.02em">
+        A = { x ∈ ℝ / 0 ≤ |x + 3| &lt; 5 }
+      </div>
+      <p>Hay <strong>dos condiciones simultáneas</strong> sobre |x + 3|: debe ser mayor o igual a 0, <em>y</em> menor que 5.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-paso">🧩</div><h3>Resolución paso a paso</h3></div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">1</div>
+          <div><div class="paso-title">Analizar la condición 0 ≤ |x + 3|</div>
+          <div class="paso-subtitle">¿Agrega alguna restricción real?</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Propiedad fundamental:</strong> El valor absoluto de cualquier número real es siempre mayor o igual a cero. Es decir: |a| ≥ 0 para todo a ∈ ℝ.</div></div>
+        <p class="para">Aplicando esta propiedad con u = x + 3:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">|x + 3| ≥ 0</span><span class="step-why">siempre verdadero para todo x real</span></div>
+          <div class="step"><span class="step-eq">∴ &nbsp; 0 ≤ |x + 3|</span><span class="step-why">equivalente, cumplida por todos los x ∈ ℝ</span></div>
+        </div>
+        <div class="justif-box green"><span class="jb-icon">✅</span><div><strong>Conclusión:</strong> La condición 0 ≤ |x+3| es trivialmente verdadera y <em>no restringe</em> el conjunto. No elimina ningún x. Solo importa la segunda condición.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">2</div>
+          <div><div class="paso-title">Resolver la condición |x + 3| &lt; 5</div>
+          <div class="paso-subtitle">Transformar en desigualdad doble y despejar x</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Propiedad:</strong> |a| &lt; r &nbsp;⟺&nbsp; −r &lt; a &lt; r &nbsp;&nbsp;(con r &gt; 0). Se convierte en una desigualdad doble, eliminando el valor absoluto.</div></div>
+        <p class="para">Aplicamos con a = x + 3 y r = 5:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">|x + 3| &lt; 5</span><span class="step-why">condición a resolver</span></div>
+          <div class="step"><span class="step-eq">−5 &lt; x + 3 &lt; 5</span><span class="step-why">aplicamos propiedad del v.a.</span></div>
+          <div class="step"><span class="step-eq">−5 − 3 &lt; x &lt; 5 − 3</span><span class="step-why">restamos 3 en los tres miembros</span></div>
+          <div class="step"><span class="step-eq">−8 &lt; x &lt; 2</span><span class="step-why">x queda despejado</span></div>
+        </div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div>Al restar la misma cantidad en todos los miembros de una desigualdad, el sentido de los signos &lt; y &gt; se conserva.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">3</div>
+          <div><div class="paso-title">Expresar A como intervalo</div>
+          <div class="paso-subtitle">Notación correcta según el tipo de desigualdad</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <p class="para">La condición resultante es −8 &lt; x &lt; 2. Como ambos extremos tienen desigualdad <strong>estricta</strong> (&lt;, sin igualdad), el intervalo es <strong>abierto</strong>:</p>
+        <div class="math-line ok">A = (−8 ; 2)</div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div><strong>( )</strong> paréntesis = extremo excluido (desigualdad estricta &lt; ó &gt;) &nbsp;·&nbsp; <strong>[ ]</strong> corchete = extremo incluido (con igualdad ≤ ó ≥)</div></div>
+        <p class="para">Nota: si la condición hubiera sido 0 ≤ |x+3| ≤ 5 (con ≤ en la derecha), el resultado sería [−8 ; 2] (cerrado). Aquí el &lt; 5 mantiene el intervalo abierto.</p>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">4</div>
+          <div><div class="paso-title">¿Es posible expresarlo como entorno?</div>
+          <div class="paso-subtitle">Identificar centro c y radio r</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Definición de entorno:</strong> E(c ; r) = (c − r ; c + r) es el conjunto de todos los puntos a distancia menor que r del centro c. Un intervalo abierto (a ; b) es un entorno si y solo si tiene un centro bien definido.</div></div>
+        <p class="para">Calculamos el centro y el radio del intervalo (−8 ; 2):</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">c = (−8 + 2) / 2 = −6/2</span><span class="step-why">centro = promedio de los extremos</span></div>
+          <div class="step"><span class="step-eq">c = −3</span><span class="step-why">el centro del intervalo es x = −3</span></div>
+          <div class="step"><span class="step-eq">r = 2 − (−3) = 5</span><span class="step-why">radio = extremo derecho − centro</span></div>
+        </div>
+        <div class="justif-box"><span class="jb-icon">🔍</span><div>Verificación: c − r = −3 − 5 = −8 ✓ &nbsp;&nbsp; c + r = −3 + 5 = 2 ✓ &nbsp;&nbsp; Los extremos coinciden exactamente.</div></div>
+        <div class="math-line ok">A = E(−3 ; 5) &nbsp;&nbsp;→&nbsp;&nbsp; entorno de centro −3 y radio 5</div>
+        <p class="para">Coherencia: |x + 3| = |x − (−3)| &lt; 5 dice exactamente que x está a distancia menor que 5 del punto −3. El entorno E(−3; 5) expresa lo mismo geométricamente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-resultado">✅</div><h3>Resultado final</h3></div>
+    <table class="result-table">
+      <tr><th>Forma</th><th>Expresión</th></tr>
+      <tr><td>Conjunto original</td><td>{ x ∈ ℝ / 0 ≤ |x + 3| &lt; 5 }</td></tr>
+      <tr><td>Cond. 1 (trivial)</td><td>0 ≤ |x+3| → siempre verdadera, no restringe</td></tr>
+      <tr><td>Cond. 2 resuelta</td><td>−8 &lt; x &lt; 2</td></tr>
+      <tr><td>Como intervalo</td><td>(−8 ; 2)</td></tr>
+      <tr><td>Como entorno</td><td>E(−3 ; 5) → centro: −3, radio: 5</td></tr>
+    </table>
+    <canvas id="cv-ej1" width="880" height="110"></canvas>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo('landing')">🏠 Inicio</button>
+    <button class="btn-next" onclick="goTo('pg-ej2')">Siguiente: Dominio con Raíz →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EJERCICIO 2 — DOMINIO LOGARITMO
+══════════════════════════════════════════ -->
+<div id="pg-ej2" class="page">
+<div class="wrap">
+  <div class="stage-hdr">
+    <div class="stage-badge">⬡ Ejercicio 2 de 5</div>
+    <h2 class="stage-title">Dominio de una Función con Raíz Cuadrada</h2>
+    <p class="stage-desc">Hallar el dominio de la función en forma analítica combinando dos restricciones.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-enunciado">📋</div><h3>Enunciado</h3></div>
+    <div class="enunciado-box">
+      <p>Dada la función f : A → ℝ, hallar en forma analítica su dominio:</p>
+      <div class="frac-wrap">
+        <span>f(x)</span><span class="eq-label">=</span>
+        <span class="frac"><span class="num"><span class="sqrt"><span class="rad">x + 4</span></span></span><span class="den">x − 2</span></span>
+      </div>
+      <p>El dominio es el conjunto de todos los valores de x para los cuales la expresión está definida.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-paso">🧩</div><h3>Resolución paso a paso</h3></div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">1</div>
+          <div><div class="paso-title">Identificar las dos restricciones</div>
+          <div class="paso-subtitle">Raíz cuadrada en el numerador + denominador a la vez</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <p class="para">La función tiene dos fuentes de restricción simultáneas:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">① <span class="sqrt"><span class="rad">x+4</span></span> existe</span><span class="step-why">el radicando (índice par) debe ser ≥ 0</span></div>
+          <div class="step"><span class="step-eq">② x−2 ≠ 0</span><span class="step-why">el denominador no puede anularse</span></div>
+        </div>
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div>El dominio final es la <strong>intersección</strong> de todas las condiciones: debe cumplirse ① Y ② al mismo tiempo.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">2</div>
+          <div><div class="paso-title">Restricción ① — Radicando no negativo</div>
+          <div class="paso-subtitle">La raíz de índice par exige argumento ≥ 0</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box yellow"><span class="jb-icon">⚠️</span><div>La raíz cuadrada <span class="sqrt"><span class="rad">a</span></span> solo existe (en los reales) cuando a ≥ 0. A diferencia del logaritmo, aquí SÍ se admite el valor 0: <span class="sqrt"><span class="rad">0</span></span> = 0.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x + 4 ≥ 0</span><span class="step-why">el radicando debe ser mayor o igual a 0</span></div>
+          <div class="step"><span class="step-eq">x ≥ −4</span><span class="step-why">despejamos restando 4</span></div>
+        </div>
+        <div class="math-line ok">Condición ①: x ≥ −4 &nbsp;→&nbsp; intervalo [−4 ; +∞)</div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div>Notar el <strong>corchete cerrado</strong> en −4: como se admite x = −4 (ahí <span class="sqrt"><span class="rad">0</span></span> = 0), ese extremo pertenece al dominio.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">3</div>
+          <div><div class="paso-title">Restricción ② — Denominador distinto de cero</div>
+          <div class="paso-subtitle">El denominador lineal x−2 no puede anularse</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box yellow"><span class="jb-icon">⚠️</span><div>División por cero no está definida. Si el denominador vale 0, la función no existe en ese punto.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x − 2 ≠ 0</span><span class="step-why">el denominador no puede anularse</span></div>
+          <div class="step"><span class="step-eq">x ≠ 2</span><span class="step-why">despejamos sumando 2</span></div>
+        </div>
+        <div class="math-line ok">Condición ②: x ≠ 2 &nbsp;(ese punto debe excluirse)</div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">4</div>
+          <div><div class="paso-title">Combinar — Dominio final</div>
+          <div class="paso-subtitle">Intersección de ambas condiciones</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">Cond. ①: x ≥ −4</span><span class="step-why">intervalo [−4 ; +∞)</span></div>
+          <div class="step"><span class="step-eq">Cond. ②: x ≠ 2</span><span class="step-why">excluir un punto dentro del intervalo</span></div>
+          <div class="step"><span class="step-eq">Dom = [−4 ; +∞) − {2}</span><span class="step-why">intersección: todo lo que cumple ambas</span></div>
+          <div class="step"><span class="step-eq">Dom = [−4 ; 2) ∪ (2 ; +∞)</span><span class="step-why">escrito como unión de intervalos</span></div>
+        </div>
+        <div class="math-line ok">Dom(f) = [−4 ; +∞) − {2} &nbsp;=&nbsp; [−4 ; 2) ∪ (2 ; +∞)</div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div>El −4 lleva <strong>corchete cerrado</strong> [ (pertenece, por la raíz) y el 2 lleva <strong>paréntesis abierto</strong> ) (se excluye, por el denominador).</div></div>
+        <p class="para">Verificación con puntos de prueba:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x = −4 → f(−4) = <span class="sqrt"><span class="rad">0</span></span> / (−6) = 0</span><span class="step-why">✓ definida, −4 ∈ dominio</span></div>
+          <div class="step"><span class="step-eq">x = 2 → <span class="sqrt"><span class="rad">6</span></span> / 0</span><span class="step-why">✗ no definida, 2 ∉ dominio</span></div>
+          <div class="step"><span class="step-eq">x = −5 → <span class="sqrt"><span class="rad">−1</span></span> no existe</span><span class="step-why">✗ fuera del dominio</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-resultado">✅</div><h3>Resultado final</h3></div>
+    <table class="result-table">
+      <tr><th>Restricción</th><th>Condición</th><th>Resultado</th></tr>
+      <tr><td><span class="sqrt"><span class="rad">x+4</span></span> existe</td><td>x + 4 ≥ 0</td><td>x ≥ −4</td></tr>
+      <tr><td>Denominador ≠ 0</td><td>x − 2 ≠ 0</td><td>x ≠ 2</td></tr>
+      <tr><td><strong>Dominio final</strong></td><td colspan="2"><strong>Dom(f) = [−4 ; 2) ∪ (2 ; +∞)</strong></td></tr>
+    </table>
+    <canvas id="cv-ej2" width="880" height="110"></canvas>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo('pg-ej1')">← Ejercicio 1</button>
+    <button class="btn-next" onclick="goTo('pg-ej3')">Siguiente: Función Racional Cúbica →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EJERCICIO 3 — FUNCIÓN RACIONAL CÚBICA
+══════════════════════════════════════════ -->
+<div id="pg-ej3" class="page">
+<div class="wrap">
+  <div class="stage-hdr">
+    <div class="stage-badge">⬡ Ejercicio 3 de 5</div>
+    <h2 class="stage-title">Función Racional — Intersecciones y Asíntotas</h2>
+    <p class="stage-desc">Intersecciones con los ejes y todas las asíntotas de una función racional con numerador cúbico.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-enunciado">📋</div><h3>Enunciado</h3></div>
+    <div class="enunciado-box">
+      <p>Dada la función f : A → ℝ, hallar en forma analítica las intersecciones con los ejes y las asíntotas:</p>
+      <div class="frac-wrap">
+        <span>f(x)</span><span class="eq-label">=</span>
+        <span class="frac"><span class="num">x³ + 4x² − 17x − 60</span><span class="den">x − 4</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-paso">🧩</div><h3>Resolución paso a paso</h3></div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">1</div>
+          <div><div class="paso-title">Dominio — identificar valor excluido</div>
+          <div class="paso-subtitle">Dónde se anula el denominador x − 4</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x − 4 = 0</span><span class="step-why">igualamos el denominador a cero</span></div>
+          <div class="step"><span class="step-eq">x = 4</span><span class="step-why">único valor excluido del dominio</span></div>
+        </div>
+        <div class="math-line ok">Dom(f) = ℝ − {4} &nbsp;=&nbsp; (−∞ ; 4) ∪ (4 ; +∞)</div>
+        <p class="para">Antes de continuar, conviene dividir el numerador entre el denominador para simplificar el análisis.</p>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">★</div>
+          <div><div class="paso-title">División de polinomios — paso clave</div>
+          <div class="paso-subtitle">(x³ + 4x² − 17x − 60) ÷ (x − 4)</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div>Dividir el numerador entre el denominador permite: a) ver si hay un factor cancelable (→ hueco), b) encontrar la asíntota oblicua si la hay.</div></div>
+        <div class="div-poli">
+          <div class="dp-row"><span class="dp-label">Dividendo:</span><span class="dp-val">x³ + 4x² − 17x − 60</span></div>
+          <div class="dp-row"><span class="dp-label">Divisor:</span><span class="dp-val">x − 4</span></div>
+          <div class="dp-sep"></div>
+          <div class="dp-row"><span class="dp-label">Paso 1:</span><span class="dp-val">x³ ÷ x = x² &nbsp;→&nbsp; x²·(x−4) = x³ − 4x² &nbsp;→&nbsp; resto: 8x² − 17x − 60</span></div>
+          <div class="dp-row"><span class="dp-label">Paso 2:</span><span class="dp-val">8x² ÷ x = 8x &nbsp;→&nbsp; 8x·(x−4) = 8x² − 32x &nbsp;→&nbsp; resto: 15x − 60</span></div>
+          <div class="dp-row"><span class="dp-label">Paso 3:</span><span class="dp-val">15x ÷ x = 15 &nbsp;→&nbsp; 15·(x−4) = 15x − 60 &nbsp;→&nbsp; resto: 0</span></div>
+          <div class="dp-sep"></div>
+          <div class="dp-row"><span class="dp-label">Cociente:</span><span class="dp-result">x² + 8x + 15 &nbsp;&nbsp; Resto: 0</span></div>
+        </div>
+        <div class="justif-box green"><span class="jb-icon">✅</span><div>El resto es 0, lo que significa que (x−4) es factor del numerador. Por lo tanto x = 4 NO genera asíntota vertical sino un <strong>hueco</strong> (discontinuidad evitable).</div></div>
+        <p class="para">Factorizamos el cociente x² + 8x + 15:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x² + 8x + 15 = 0</span><span class="step-why">buscamos raíces del cociente</span></div>
+          <div class="step"><span class="step-eq">Δ = 64 − 60 = 4</span><span class="step-why">discriminante</span></div>
+          <div class="step"><span class="step-eq">x = (−8 ± 2) / 2</span><span class="step-why">fórmula cuadrática</span></div>
+          <div class="step"><span class="step-eq">x₁ = −3 &nbsp;&nbsp; x₂ = −5</span><span class="step-why">raíces del cociente</span></div>
+          <div class="step"><span class="step-eq">x²+8x+15 = (x+3)(x+5)</span><span class="step-why">forma factorizada</span></div>
+        </div>
+        <div class="math-line blue">f(x) = (x+3)(x+5)(x−4) / (x−4) = (x+3)(x+5) &nbsp;&nbsp; con x ≠ 4</div>
+        <div class="justif-box yellow"><span class="jb-icon">⚠️</span><div>La función es una parábola (x+3)(x+5) con un hueco en x = 4. El valor en el hueco sería f(4) = (4+3)(4+5) = 7·9 = 63, pero ese punto NO pertenece al gráfico.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">2</div>
+          <div><div class="paso-title">Intersección con el eje x — f(x) = 0</div>
+          <div class="paso-subtitle">Numerador = 0 con denominador ≠ 0</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box"><span class="jb-icon">📌</span><div>Intersecciones con eje x: resolver f(x) = 0. En una fracción, esto ocurre cuando el numerador es 0 y el denominador es ≠ 0.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x³ + 4x² − 17x − 60 = 0</span><span class="step-why">igualamos numerador a 0</span></div>
+          <div class="step"><span class="step-eq">(x+3)(x+5)(x−4) = 0</span><span class="step-why">forma factorizada (del paso ★)</span></div>
+          <div class="step"><span class="step-eq">x = −3 &nbsp;ó&nbsp; x = −5 &nbsp;ó&nbsp; x = 4</span><span class="step-why">cada factor igual a cero</span></div>
+        </div>
+        <div class="justif-box yellow"><span class="jb-icon">⚠️</span><div>x = 4 no pertenece al dominio → se descarta. No es una intersección con el eje x, es el hueco.</div></div>
+        <div class="math-line ok">Intersecciones con eje x: &nbsp;(−3 ; 0) &nbsp;y&nbsp; (−5 ; 0)</div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">3</div>
+          <div><div class="paso-title">Intersección con el eje y — f(0)</div>
+          <div class="paso-subtitle">Evaluar en x = 0</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="math-derive">
+          <div class="step">
+            <span class="step-eq">f(0) = <span class="frac-sm"><span class="num">0³ + 4·0² − 17·0 − 60</span><span class="den">0 − 4</span></span></span>
+            <span class="step-why">sustituimos x = 0</span>
+          </div>
+          <div class="step">
+            <span class="step-eq">f(0) = <span class="frac-sm"><span class="num">−60</span><span class="den">−4</span></span> = 15</span>
+            <span class="step-why">operamos</span>
+          </div>
+        </div>
+        <div class="math-line ok">Intersección con eje y: &nbsp;(0 ; 15)</div>
+        <p class="para">Verificación con la forma simplificada: f(0) = (0+3)(0+5) = 3·5 = 15 ✓</p>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">4</div>
+          <div><div class="paso-title">Asíntota Vertical</div>
+          <div class="paso-subtitle">¿El límite en x = 4 es infinito?</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Asíntota vertical</strong> en x = a: ocurre cuando lím<sub>x→a</sub> f(x) = ±∞. Si el límite es finito, hay un hueco (discontinuidad evitable), no asíntota.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">lím<sub>x→4</sub> f(x) = lím<sub>x→4</sub> (x+3)(x+5)</span><span class="step-why">usamos la forma simplificada</span></div>
+          <div class="step"><span class="step-eq">= (4+3)(4+5) = 7·9 = 63</span><span class="step-why">el límite existe y es finito</span></div>
+        </div>
+        <div class="math-line ok">No hay asíntota vertical. Hay un hueco (discontinuidad evitable) en x = 4, con valor límite 63.</div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">5</div>
+          <div><div class="paso-title">Asíntota Horizontal</div>
+          <div class="paso-subtitle">Comparar grados: num = 3, den = 1</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Regla:</strong> Si grado(numerador) &gt; grado(denominador), el límite cuando x→±∞ es ±∞. No hay asíntota horizontal.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">grado num = 3 &gt; grado den = 1</span><span class="step-why">la diferencia es 2</span></div>
+          <div class="step"><span class="step-eq">lím<sub>x→±∞</sub> f(x) = ±∞</span><span class="step-why">el numerador crece más rápido</span></div>
+        </div>
+        <div class="math-line ok">No hay asíntota horizontal.</div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">6</div>
+          <div><div class="paso-title">Asíntota Oblicua — ¿existe?</div>
+          <div class="paso-subtitle">Solo existe si grado(num) = grado(den) + 1</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Condición para asíntota oblicua y = mx + b:</strong> el grado del numerador debe ser exactamente 1 más que el del denominador. La recta asíntota es el cociente de la división polinómica.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">grado(num) = 3, grado(den) = 1</span><span class="step-why">diferencia = 3 − 1 = 2</span></div>
+          <div class="step"><span class="step-eq">Para AO se necesita diferencia = 1</span><span class="step-why">aquí la diferencia es 2, no 1</span></div>
+        </div>
+        <div class="justif-box red"><span class="jb-icon">❌</span><div>No hay asíntota oblicua (recta). El cociente es una parábola (x²+8x+15), no una recta. La función se comporta como una parábola para x → ±∞, pero eso no es una asíntota en el sentido clásico.</div></div>
+        <div class="math-line ok">No hay asíntota oblicua. La función se comporta como la parábola y = x² + 8x + 15 para valores grandes de |x|.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-grafico">📊</div><h3>Gráfico de la función</h3></div>
+    <div class="canvas-wrap"><canvas id="cv-ej3" width="880" height="400"></canvas></div>
+    <p class="para" style="margin-top:10px;font-size:13px;color:var(--g500)">● Puntos naranjas = intersecciones con ejes &nbsp;·&nbsp; ○ Círculo abierto = hueco en (4 ; 63) &nbsp;·&nbsp; Línea naranja = parábola y = x²+8x+15</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-resultado">✅</div><h3>Síntesis</h3></div>
+    <table class="result-table">
+      <tr><th>Ítem</th><th>Resultado</th></tr>
+      <tr><td>Dominio</td><td>ℝ − {4} = (−∞;4) ∪ (4;+∞)</td></tr>
+      <tr><td>Intersección eje x</td><td>(−3 ; 0) y (−5 ; 0)</td></tr>
+      <tr><td>Intersección eje y</td><td>(0 ; 15)</td></tr>
+      <tr><td>Asíntota vertical</td><td>No existe — hueco evitable en x=4 con límite 63</td></tr>
+      <tr><td>Asíntota horizontal</td><td>No existe (grado num &gt; grado den)</td></tr>
+      <tr><td>Asíntota oblicua</td><td>No existe (diferencia de grados = 2, no 1)</td></tr>
+    </table>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo('pg-ej2')">← Ejercicio 2</button>
+    <button class="btn-next" onclick="goTo('pg-ej4')">Siguiente: Todas las Asíntotas →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EJERCICIO 4 — TODAS LAS ASÍNTOTAS
+══════════════════════════════════════════ -->
+<div id="pg-ej4" class="page">
+<div class="wrap">
+  <div class="stage-hdr">
+    <div class="stage-badge">⬡ Ejercicio 4 de 5</div>
+    <h2 class="stage-title">Función Racional — Todas las Asíntotas Posibles</h2>
+    <p class="stage-desc">Hallar todas las asíntotas (verticales, horizontal y oblicua) justificando cada caso.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-enunciado">📋</div><h3>Enunciado</h3></div>
+    <div class="enunciado-box">
+      <p>Dada la función f : A → ℝ, hallar todas las asíntotas que sean posibles:</p>
+      <div class="frac-wrap">
+        <span>f(x)</span><span class="eq-label">=</span>
+        <span class="frac"><span class="num">x² − 9</span><span class="den">x² − x − 2</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-paso">🧩</div><h3>Resolución paso a paso</h3></div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">★</div>
+          <div><div class="paso-title">Factorizar numerador y denominador</div>
+          <div class="paso-subtitle">Paso previo fundamental para todo el análisis</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div>Factorizar permite identificar raíces, posibles cancelaciones (huecos) y asíntotas verticales de un vistazo.</div></div>
+        <p class="para"><strong>Numerador:</strong> x² − 9 (diferencia de cuadrados)</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x² − 9 = x² − 3²</span><span class="step-why">diferencia de cuadrados</span></div>
+          <div class="step"><span class="step-eq">x² − 9 = (x−3)(x+3)</span><span class="step-why">raíces del numerador: x=3, x=−3</span></div>
+        </div>
+        <p class="para" style="margin-top:14px"><strong>Denominador:</strong> x² − x − 2</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">Δ = (−1)² − 4·1·(−2) = 1 + 8 = 9</span><span class="step-why">discriminante</span></div>
+          <div class="step"><span class="step-eq">x = (1 ± 3) / 2</span><span class="step-why"><span class="sqrt"><span class="rad">9</span></span> = 3</span></div>
+          <div class="step"><span class="step-eq">x₁ = 2 &nbsp;&nbsp; x₂ = −1</span><span class="step-why">raíces del denominador</span></div>
+          <div class="step"><span class="step-eq">x²−x−2 = (x−2)(x+1)</span><span class="step-why">forma factorizada</span></div>
+        </div>
+        <div class="math-line blue">f(x) = <span class="frac-sm" style="color:var(--navy)"><span class="num">(x−3)(x+3)</span><span class="den">(x−2)(x+1)</span></span></div>
+        <div class="justif-box green"><span class="jb-icon">✅</span><div>No hay factores comunes entre numerador y denominador (las raíces son distintas). Esto confirma que los valores x=2 y x=−1 generan <strong>asíntotas verticales reales</strong>, no huecos.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">1</div>
+          <div><div class="paso-title">Asíntotas Verticales — raíces del denominador</div>
+          <div class="paso-subtitle">En x = 2 y x = −1: ¿el límite es infinito?</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Asíntota vertical en x = a:</strong> ocurre cuando el denominador se anula en x = a y el numerador NO se anula en ese punto (sin factor cancelable). El límite es ±∞.</div></div>
+        <p class="para"><strong>Candidato x = 2:</strong></p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">denominador evaluado en x=2: (2−2)(2+1) = 0·3 = 0</span><span class="step-why">denominador se anula en x=2 ✓</span></div>
+          <div class="step"><span class="step-eq">numerador evaluado en x=2: (2−3)(2+3) = (−1)·5 = −5</span><span class="step-why">numerador ≠ 0 en x=2 ✓</span></div>
+          <div class="step"><span class="step-eq">∴ lím<sub>x→2</sub> f(x) = ±∞</span><span class="step-why">asíntota vertical confirmada</span></div>
+        </div>
+        <div class="math-line ok">Asíntota vertical: x = 2</div>
+        <p class="para" style="margin-top:12px"><strong>Candidato x = −1:</strong></p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">denominador evaluado en x=−1: (−1−2)(−1+1) = (−3)·0 = 0</span><span class="step-why">denominador se anula en x=−1 ✓</span></div>
+          <div class="step"><span class="step-eq">numerador evaluado en x=−1: (−1−3)(−1+3) = (−4)·2 = −8</span><span class="step-why">numerador ≠ 0 en x=−1 ✓</span></div>
+          <div class="step"><span class="step-eq">∴ lím<sub>x→−1</sub> f(x) = ±∞</span><span class="step-why">asíntota vertical confirmada</span></div>
+        </div>
+        <div class="math-line ok">Asíntota vertical: x = −1</div>
+        <div class="justif-box green"><span class="jb-icon">✅</span><div>Hay <strong>dos asíntotas verticales</strong>: x = 2 y x = −1. En ambos casos el numerador no se anula, por lo que son asíntotas reales (no huecos).</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">2</div>
+          <div><div class="paso-title">Asíntota Horizontal — grados iguales</div>
+          <div class="paso-subtitle">Cociente de coeficientes principales cuando grados son iguales</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Regla para asíntota horizontal:</strong>
+          <br>• Si grado(num) &lt; grado(den): y = 0
+          <br>• Si grado(num) = grado(den): y = coef. principal num / coef. principal den
+          <br>• Si grado(num) &gt; grado(den): no hay asíntota horizontal</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">grado(num) = 2 = grado(den) = 2</span><span class="step-why">los grados son iguales → hay AH</span></div>
+          <div class="step"><span class="step-eq">coef. principal num = 1 (de x²)</span><span class="step-why">coeficiente principal del polinomio</span></div>
+          <div class="step"><span class="step-eq">coef. principal den = 1 (de x²)</span><span class="step-why">coeficiente principal del polinomio</span></div>
+          <div class="step"><span class="step-eq">y = <span class="frac-sm"><span class="num">1</span><span class="den">1</span></span> = 1</span><span class="step-why">cociente de coeficientes principales</span></div>
+        </div>
+        <p class="para">Verificación por límites:</p>
+        <div class="math-derive">
+          <div class="step">
+            <span class="step-eq">lím<sub>x→+∞</sub> <span class="frac-sm"><span class="num">x²−9</span><span class="den">x²−x−2</span></span></span>
+            <span class="step-why">expresión original</span>
+          </div>
+          <div class="step">
+            <span class="step-eq">= lím<sub>x→+∞</sub> <span class="frac-sm"><span class="num">1 − <span class="frac-sm"><span class="num">9</span><span class="den">x²</span></span></span><span class="den">1 − <span class="frac-sm"><span class="num">1</span><span class="den">x</span></span> − <span class="frac-sm"><span class="num">2</span><span class="den">x²</span></span></span></span></span>
+            <span class="step-why">dividimos numerador y denominador por x²</span>
+          </div>
+          <div class="step">
+            <span class="step-eq">= <span class="frac-sm"><span class="num">1 − 0</span><span class="den">1 − 0 − 0</span></span> = 1</span>
+            <span class="step-why">cuando x→+∞, los términos <span class="frac-sm"><span class="num">1</span><span class="den">x</span></span> y <span class="frac-sm"><span class="num">1</span><span class="den">x²</span></span> → 0</span>
+          </div>
+        </div>
+        <div class="math-line ok">Asíntota horizontal: y = 1</div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div>La función se aproxima a y = 1 tanto cuando x → +∞ como cuando x → −∞. Notar que la función puede cruzar su asíntota horizontal (a diferencia de las verticales).</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">3</div>
+          <div><div class="paso-title">Asíntota Oblicua — ¿existe?</div>
+          <div class="paso-subtitle">Solo cuando grado(num) = grado(den) + 1</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">grado(num) = 2, grado(den) = 2</span><span class="step-why">diferencia = 0</span></div>
+          <div class="step"><span class="step-eq">Para AO se necesita diferencia = 1</span><span class="step-why">aquí la diferencia es 0</span></div>
+        </div>
+        <div class="justif-box red"><span class="jb-icon">❌</span><div>No hay asíntota oblicua. Cuando los grados son iguales, la función tiene asíntota horizontal (y = 1) pero no oblicua. Ambas no pueden coexistir.</div></div>
+        <div class="math-line ok">No hay asíntota oblicua.</div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">+</div>
+          <div><div class="paso-title">Intersecciones con los ejes (complemento)</div>
+          <div class="paso-subtitle">Eje x: num = 0 &nbsp;·&nbsp; Eje y: f(0)</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <p class="para"><strong>Intersección eje x</strong> (f(x) = 0 → numerador = 0):</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">(x−3)(x+3) = 0</span><span class="step-why">numerador factorizado igual a cero</span></div>
+          <div class="step"><span class="step-eq">x = 3 &nbsp;&nbsp; ó &nbsp;&nbsp; x = −3</span><span class="step-why">ambos pertenecen al dominio (den ≠ 0)</span></div>
+        </div>
+        <div class="math-line ok">Intersección eje x: (3 ; 0) y (−3 ; 0)</div>
+        <p class="para" style="margin-top:12px"><strong>Intersección eje y</strong> (f(0)):</p>
+        <div class="math-derive">
+          <div class="step">
+            <span class="step-eq">f(0) = <span class="frac-sm"><span class="num">0−9</span><span class="den">0−0−2</span></span> = <span class="frac-sm"><span class="num">−9</span><span class="den">−2</span></span> = <span class="frac-sm"><span class="num">9</span><span class="den">2</span></span></span>
+            <span class="step-why">sustituimos x = 0</span>
+          </div>
+        </div>
+        <div class="math-line ok">Intersección eje y: &nbsp;(0 ; <span class="frac-sm" style="color:var(--navy)"><span class="num">9</span><span class="den">2</span></span>) = (0 ; 4,5)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-grafico">📊</div><h3>Gráfico con todas las asíntotas</h3></div>
+    <div class="canvas-wrap"><canvas id="cv-ej4" width="880" height="440"></canvas></div>
+    <p class="para" style="margin-top:10px;font-size:13px;color:var(--g500)">Naranja discontinuo = asíntota horizontal y=1 &nbsp;·&nbsp; Amarillo discontinuo = asíntotas verticales x=−1, x=2 &nbsp;·&nbsp; Azul = función</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-resultado">✅</div><h3>Síntesis — todas las asíntotas</h3></div>
+    <table class="result-table">
+      <tr><th>Tipo de asíntota</th><th>Resultado</th><th>Justificación</th></tr>
+      <tr><td>Verticales (AV)</td><td>x = −1 &nbsp;&nbsp; x = 2</td><td>Raíces del denominador sin cancelarse</td></tr>
+      <tr><td>Horizontal (AH)</td><td>y = 1</td><td>Grados iguales → cociente de coef. principales 1/1</td></tr>
+      <tr><td>Oblicua (AO)</td><td>No existe</td><td>Hay AH, y diferencia de grados ≠ 1</td></tr>
+    </table>
+    <div style="margin-top:14px">
+      <div class="interval-strip">
+        <span class="int-av">AV: x = −1</span>
+        <span class="int-av">AV: x = 2</span>
+        <span class="int-dom">AH: y = 1</span>
+        <span class="int-zero">AO: no existe</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo('pg-ej3')">← Ejercicio 3</button>
+    <button class="btn-next" onclick="goTo('pg-ej5')">Siguiente: Positividad y Negatividad →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EJERCICIO 5 — POSITIVIDAD Y NEGATIVIDAD (GRADO 5)
+══════════════════════════════════════════ -->
+<div id="pg-ej5" class="page">
+<div class="wrap">
+  <div class="stage-hdr">
+    <div class="stage-badge">⬡ Ejercicio 5 de 5</div>
+    <h2 class="stage-title">Función Polinómica de Grado 4 — Lectura de Gráfico</h2>
+    <p class="stage-desc">Determinar imagen, conjunto de positividad y negatividad desde el gráfico dado.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-enunciado">📋</div><h3>Enunciado</h3></div>
+    <div class="enunciado-box">
+      <p>La siguiente gráfica corresponde a una función f : A → ℝ polinómica de grado 4. Determinar:</p>
+      <div class="frac-wrap" style="margin:10px 0">
+        <span>f(x) = x⁴ − 5x² + 4</span>
+      </div>
+      <p><strong>a)</strong> Conjunto imagen &nbsp;&nbsp; <strong>b)</strong> Conjunto de positividad &nbsp;&nbsp; <strong>c)</strong> Conjunto de negatividad</p>
+    </div>
+    <div class="canvas-wrap" style="margin-top:14px">
+      <canvas id="cv-ej5-orig" width="860" height="360"></canvas>
+    </div>
+    <p class="para" style="margin-top:10px;font-size:13px;color:var(--g500)">Gráfico de referencia — función polinómica de grado 4</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-paso">🧩</div><h3>Análisis del gráfico — paso a paso</h3></div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">0</div>
+          <div><div class="paso-title">Propiedades generales de una polinómica de grado 4</div>
+          <div class="paso-subtitle">Lo que sabemos antes de mirar el gráfico</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div>Todo polinomio tiene Dominio = ℝ. Pero a diferencia del grado impar, un polinomio de <strong>grado par</strong> NO tiene imagen igual a ℝ: sus dos ramas van hacia el mismo lado (ambas a +∞ si el coef. principal es positivo), por lo que la función tiene un <strong>mínimo global</strong> y la imagen es un intervalo del tipo [mínimo ; +∞).</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">Dom(f) = ℝ</span><span class="step-why">sin restricciones (polinomio)</span></div>
+          <div class="step"><span class="step-eq">Im(f) ≠ ℝ</span><span class="step-why">grado par → hay mínimo global</span></div>
+          <div class="step"><span class="step-eq">Hasta 4 raíces reales</span><span class="step-why">grado 4 → hasta 4 ceros posibles</span></div>
+        </div>
+        <p class="para">La función se puede factorizar como diferencia de cuadrados:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">f(x) = x⁴ − 5x² + 4 = (x²−1)(x²−4)</span><span class="step-why">factorizamos como producto (t²−5t+4 con t=x²)</span></div>
+          <div class="step"><span class="step-eq">= (x−1)(x+1)(x−2)(x+2)</span><span class="step-why">cada factor es diferencia de cuadrados</span></div>
+          <div class="step"><span class="step-eq">Ceros: x = −2, −1, 1, 2</span><span class="step-why">la curva cruza el eje x en esos 4 puntos</span></div>
+          <div class="step"><span class="step-eq">Ambos extremos → +∞</span><span class="step-why">grado par con coef. principal &gt; 0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">a</div>
+          <div><div class="paso-title">Conjunto Imagen — ¿qué valores toma f?</div>
+          <div class="paso-subtitle">Leer el rango vertical del gráfico</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Imagen</strong> = conjunto de todos los valores que toma f(x). Se lee mirando el eje vertical: ¿cuál es el valor más bajo que alcanza la función y hasta dónde sube?</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">Cuando x → −∞</span><span class="step-why">la curva sube hacia +∞ (grado par, coef. &gt; 0)</span></div>
+          <div class="step"><span class="step-eq">Cuando x → +∞</span><span class="step-why">la curva sube hacia +∞ (misma razón)</span></div>
+        </div>
+        <p class="para">El valor mínimo se puede obtener de forma <strong>exacta</strong>. Como f(x) = x⁴ − 5x² + 4 depende solo de x², sustituimos t = x²:</p>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">g(t) = t² − 5t + 4, &nbsp; con t = x² ≥ 0</span><span class="step-why">parábola en t, vértice en t = 5/2</span></div>
+          <div class="step"><span class="step-eq">t<sub>vértice</sub> = <span class="frac-sm"><span class="num">5</span><span class="den">2</span></span></span><span class="step-why">t = −b/2a = 5/2 (mínimo de la parábola)</span></div>
+          <div class="step"><span class="step-eq">g(<span class="frac-sm"><span class="num">5</span><span class="den">2</span></span>) = <span class="frac-sm"><span class="num">25</span><span class="den">4</span></span> − <span class="frac-sm"><span class="num">25</span><span class="den">2</span></span> + 4 = <span class="frac-sm"><span class="num">25 − 50 + 16</span><span class="den">4</span></span> = −<span class="frac-sm"><span class="num">9</span><span class="den">4</span></span></span><span class="step-why">valor mínimo exacto</span></div>
+        </div>
+        <div class="justif-box green"><span class="jb-icon">✅</span><div>Como las dos ramas suben a +∞ y el valor mínimo es exactamente −9/4, la función toma todos los valores desde −9/4 hacia arriba.</div></div>
+        <div class="math-line ok">Im(f) = [ −<span class="frac-sm" style="color:var(--navy)"><span class="num">9</span><span class="den">4</span></span> ; +∞ ) = [−2,25 ; +∞)</div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div>El corchete cerrado [ en −9/4 indica que ese valor SÍ se alcanza (en x = ±<span class="sqrt"><span class="rad"><span class="frac-sm"><span class="num">5</span><span class="den">2</span></span></span></span>). Esta es la diferencia clave con el grado impar, donde la imagen es todo ℝ.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">b</div>
+          <div><div class="paso-title">Conjunto de Positividad — f(x) &gt; 0</div>
+          <div class="paso-subtitle">¿En qué intervalos la curva está POR ENCIMA del eje x?</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Positividad</strong> = intervalos donde f(x) &gt; 0 (gráfico por encima del eje x). Los ceros no se incluyen (desigualdad estricta).</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">Ceros: −2, −1, 1, 2</span><span class="step-why">puntos donde f(x) = 0 (cruza eje x)</span></div>
+          <div class="step"><span class="step-eq">Intervalo (−∞, −2): f(x) &gt; 0</span><span class="step-why">la curva está por encima del eje x</span></div>
+          <div class="step"><span class="step-eq">Intervalo (−2, −1): f(x) &lt; 0</span><span class="step-why">la curva baja debajo del eje</span></div>
+          <div class="step"><span class="step-eq">Intervalo (−1, 1): f(x) &gt; 0</span><span class="step-why">la curva está por encima del eje x</span></div>
+          <div class="step"><span class="step-eq">Intervalo (1, 2): f(x) &lt; 0</span><span class="step-why">la curva baja debajo del eje</span></div>
+          <div class="step"><span class="step-eq">Intervalo (2, +∞): f(x) &gt; 0</span><span class="step-why">la curva vuelve a estar encima</span></div>
+        </div>
+        <div class="math-line ok">Positividad: (−∞ ; −2) ∪ (−1 ; 1) ∪ (2 ; +∞)</div>
+        <div class="justif-box"><span class="jb-icon">📌</span><div>Los ceros (x = −2, −1, 1, 2) no se incluyen porque allí f(x) = 0, y la positividad requiere f(x) &gt; 0 estrictamente.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">c</div>
+          <div><div class="paso-title">Conjunto de Negatividad — f(x) &lt; 0</div>
+          <div class="paso-subtitle">¿En qué intervalos la curva está POR DEBAJO del eje x?</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box purple"><span class="jb-icon">💡</span><div><strong>Negatividad</strong> = intervalos donde f(x) &lt; 0 (gráfico por debajo del eje x). Es el complemento de positividad ∪ ceros.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">Intervalo (−2, −1): f(x) &lt; 0</span><span class="step-why">curva debajo del eje entre −2 y −1</span></div>
+          <div class="step"><span class="step-eq">Intervalo (1, 2): f(x) &lt; 0</span><span class="step-why">curva debajo del eje entre 1 y 2</span></div>
+        </div>
+        <div class="math-line ok">Negatividad: (−2 ; −1) ∪ (1 ; 2)</div>
+        <div class="justif-box green"><span class="jb-icon">✅</span><div>Verificación: positividad ∪ negatividad ∪ ceros = ℝ. Los tres conjuntos cubren toda la recta real sin superponerse.</div></div>
+      </div>
+    </div>
+
+    <div class="paso-container">
+      <button class="paso-btn" onclick="togglePaso(this)">
+        <div class="paso-btn-left"><div class="paso-num">💡</div>
+          <div><div class="paso-title">Tabla de signos — síntesis visual</div>
+          <div class="paso-subtitle">Organizar la información en una tabla de referencia</div></div>
+        </div><span class="paso-chevron">▼</span>
+      </button>
+      <div class="paso-body">
+        <div class="justif-box"><span class="jb-icon">📌</span><div>La tabla de signos organiza el análisis: se marcan los ceros y se evalúa el signo en cada intervalo. Con 4 ceros simples, el signo alterna en cada cruce.</div></div>
+        <div class="math-derive">
+          <div class="step"><span class="step-eq">x ∈ (−∞, −2)</span><span class="step-why">f(x) &gt; 0 → positiva</span></div>
+          <div class="step"><span class="step-eq">x = −2</span><span class="step-why">f(x) = 0 → cero</span></div>
+          <div class="step"><span class="step-eq">x ∈ (−2, −1)</span><span class="step-why">f(x) &lt; 0 → negativa</span></div>
+          <div class="step"><span class="step-eq">x = −1</span><span class="step-why">f(x) = 0 → cero</span></div>
+          <div class="step"><span class="step-eq">x ∈ (−1, 1)</span><span class="step-why">f(x) &gt; 0 → positiva</span></div>
+          <div class="step"><span class="step-eq">x = 1</span><span class="step-why">f(x) = 0 → cero</span></div>
+          <div class="step"><span class="step-eq">x ∈ (1, 2)</span><span class="step-why">f(x) &lt; 0 → negativa</span></div>
+          <div class="step"><span class="step-eq">x = 2</span><span class="step-why">f(x) = 0 → cero</span></div>
+          <div class="step"><span class="step-eq">x ∈ (2, +∞)</span><span class="step-why">f(x) &gt; 0 → positiva</span></div>
+        </div>
+        <p class="para" style="margin-top:10px">Visualización en la recta:</p>
+        <div class="interval-strip">
+          <span class="int-pos">( −∞ ; −2 ) → f &gt; 0</span>
+          <span class="int-zero">x = −2 → f = 0</span>
+          <span class="int-neg">( −2 ; −1 ) → f &lt; 0</span>
+          <span class="int-zero">x = −1 → f = 0</span>
+          <span class="int-pos">( −1 ; 1 ) → f &gt; 0</span>
+          <span class="int-zero">x = 1 → f = 0</span>
+          <span class="int-neg">( 1 ; 2 ) → f &lt; 0</span>
+          <span class="int-zero">x = 2 → f = 0</span>
+          <span class="int-pos">( 2 ; +∞ ) → f &gt; 0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-grafico">📊</div><h3>Gráfico con análisis completo</h3></div>
+    <div class="canvas-wrap"><canvas id="cv-ej5" width="860" height="400"></canvas></div>
+    <p class="para" style="margin-top:10px;font-size:13px;color:var(--g500)">Verde = zona positiva · Rojo = zona negativa · Puntos naranjas = ceros de la función · Punto violeta = mínimo global (define la imagen)</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-resultado">✅</div><h3>Síntesis de resultados</h3></div>
+    <table class="result-table">
+      <tr><th>Característica</th><th>Resultado</th></tr>
+      <tr><td>Dominio</td><td>ℝ (todo número real)</td></tr>
+      <tr><td>Imagen</td><td>[ −9/4 ; +∞ ) = [−2,25 ; +∞) &nbsp;(grado par: hay mínimo)</td></tr>
+      <tr><td>Ceros</td><td>x = −2, x = −1, x = 1, x = 2</td></tr>
+      <tr><td>Positividad (f &gt; 0)</td><td>(−∞ ; −2) ∪ (−1 ; 1) ∪ (2 ; +∞)</td></tr>
+      <tr><td>Negatividad (f &lt; 0)</td><td>(−2 ; −1) ∪ (1 ; 2)</td></tr>
+    </table>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo('pg-ej4')">← Ejercicio 4</button>
+    <button class="btn-next" onclick="goTo('pg-cierre')">Ir al Cierre 🏁</button>
+  </div>
+</div>
+</div>
+<div id="pg-cierre" class="page">
+<div class="wrap">
+  <div class="cierre-hero">
+    <div style="font-size:3rem;margin-bottom:16px">🏆</div>
+    <h2>¡Repaso completado!</h2>
+    <p>Trabajaste los cinco ejercicios con justificación completa de cada proceso. Podés volver a cualquier ejercicio con la barra de progreso.</p>
+    <div class="check-grid">
+      <div class="check-item"><div class="ci-em">📐</div><p>Doble condición y valor absoluto</p></div>
+      <div class="check-item"><div class="ci-em">🌲</div><p>Dominio con raíz cuadrada y denominador</p></div>
+      <div class="check-item"><div class="ci-em">📊</div><p>Función cúbica: división polinómica</p></div>
+      <div class="check-item"><div class="ci-em">⚡</div><p>Todas las asíntotas posibles</p></div>
+      <div class="check-item"><div class="ci-em">📈</div><p>Positividad y negatividad (grado 4)</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-icon ci-resultado">💡</div><h3>Ideas clave para el parcial</h3></div>
+    <ul class="ideas-list">
+      <li class="idea-item"><span class="idea-b">1</span>|a| ≥ 0 siempre. Si una condición es 0 ≤ |a|, es trivialmente verdadera y no restringe. Solo importa la desigualdad superior.</li>
+      <li class="idea-item"><span class="idea-b">2</span>Para resolver |a| &lt; r: transformar en −r &lt; a &lt; r y despejar. El centro del intervalo es el punto que hace a = 0; el radio es r.</li>
+      <li class="idea-item"><span class="idea-b">3</span>El dominio de una fracción con raíz cuadrada en el numerador tiene dos condiciones: radicando ≥ 0 (la raíz admite el 0) Y denominador ≠ 0. Ambas deben cumplirse (intersección). Ejemplo Ej2: x+4 ≥ 0 da corchete cerrado en −4, y x ≠ 2 da paréntesis abierto en 2.</li>
+      <li class="idea-item"><span class="idea-b">4</span>Un valor que anula el denominador puede dar hueco o asíntota vertical:<br>· Si también anula el numerador (factor cancelable) → <strong>hueco evitable</strong>. Ejemplo Ej3: en x=4 el factor (x−4) se cancela → hueco en (4; 63), no hay AV.<br>· Si NO anula el numerador → <strong>asíntota vertical real</strong>. Ejemplo Ej4: en x=−1 y x=2 el denominador se anula pero el numerador no → dos AV.</li>
+      <li class="idea-item"><span class="idea-b">5</span>Asíntota oblicua: solo existe cuando grado(num) = grado(den) + 1 exactamente. Ejemplo Ej3: grados 3 y 1 → diferencia 2 → no hay AO (el cociente es una parábola). Si la diferencia es 0 (grados iguales) hay asíntota horizontal en su lugar.</li>
+      <li class="idea-item"><span class="idea-b">6</span>Cuando grado(num) = grado(den): hay asíntota horizontal y = <span class="frac-sm" style="color:var(--navy)"><span class="num">coef. principal num</span><span class="den">coef. principal den</span></span> (cociente de coeficientes principales). Ejemplo Ej4: grados 2 y 2, coeficientes 1 y 1 → y = <span class="frac-sm" style="color:var(--navy)"><span class="num">1</span><span class="den">1</span></span> = 1.</li>
+    </ul>
+  </div>
+
+  <div class="nav-footer">
+    <button class="btn btn-secondary" onclick="goTo('pg-ej5')">← Ejercicio 5</button>
+    <button class="btn btn-primary" onclick="goTo('landing')">🏠 Volver al inicio</button>
+  </div>
+</div>
+</div>
+
+<div class="footer-bar" id="footer-bar">
+  I·N·S·P·T &nbsp;·&nbsp; <span>Prof. Ariel Cardozo</span> &nbsp;·&nbsp; <span>Prof. Pablo Mosquera</span> &nbsp;·&nbsp; Análisis Matemático I
+</div>
+
+<script>
+/* ══ NAVEGACIÓN ══ */
+const STAGE_MAP={'pg-ej1':'ps1','pg-ej2':'ps2','pg-ej3':'ps3','pg-ej4':'ps4','pg-ej5':'ps5','pg-cierre':'ps6'};
+
+function goTo(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('landing').style.display='none';
+  const pbar=document.getElementById('pbar');
+  const footer=document.getElementById('footer-bar');
+  if(pageId==='landing'){
+    document.getElementById('landing').style.display='flex';
+    pbar.style.display='none';footer.style.display='none';
+  } else {
+    document.getElementById(pageId).classList.add('active');
+    pbar.style.display='block';footer.style.display='block';
+    document.querySelectorAll('.ps').forEach(ps=>{if(!ps.classList.contains('done'))ps.className='ps';});
+    const aid=STAGE_MAP[pageId];
+    if(aid&&!document.getElementById(aid).classList.contains('done'))
+      document.getElementById(aid).className='ps active';
+  }
+  window.scrollTo(0,0);
+  setTimeout(()=>{
+    if(pageId==='pg-ej1')drawEj1();
+    if(pageId==='pg-ej2')drawEj2();
+    if(pageId==='pg-ej3')drawEj3();
+    if(pageId==='pg-ej4')drawEj4();
+    if(pageId==='pg-ej5'){drawEj5Orig();drawEj5();}
+  },60);
+}
+
+/* ══ ACORDEÓN ══ */
+function togglePaso(btn){
+  const body=btn.nextElementSibling;
+  const isOpen=btn.classList.contains('open');
+  btn.closest('.card').querySelectorAll('.paso-btn.open').forEach(b=>{
+    b.classList.remove('open');b.nextElementSibling.classList.remove('visible');
+  });
+  if(!isOpen){
+    btn.classList.add('open');body.classList.add('visible');
+    // Posicionar la vista al inicio del paso recién abierto (debajo de la barra sticky)
+    requestAnimationFrame(()=>{
+      const pbar=document.getElementById('pbar');
+      const offset=(pbar&&pbar.offsetHeight?pbar.offsetHeight:0)+12;
+      const y=btn.getBoundingClientRect().top+window.pageYOffset-offset;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  }
+}
+
+/* ══ GRAPHPLOTTER ══ */
+class GP{
+  constructor(id,xMin,xMax,yMin,yMax){
+    this.cv=document.getElementById(id);
+    this.ctx=this.cv.getContext('2d');
+    this.xMin=xMin;this.xMax=xMax;this.yMin=yMin;this.yMax=yMax;
+    this.pL=48;this.pR=20;this.pT=20;this.pB=34;
+  }
+  get W(){return this.cv.width-this.pL-this.pR}
+  get H(){return this.cv.height-this.pT-this.pB}
+  cx(x){return this.pL+(x-this.xMin)/(this.xMax-this.xMin)*this.W}
+  cy(y){return this.pT+(this.yMax-y)/(this.yMax-this.yMin)*this.H}
+  clear(){const c=this.ctx;c.fillStyle='#f8fbff';c.fillRect(0,0,this.cv.width,this.cv.height);}
+  grid(){
+    const c=this.ctx;c.strokeStyle='#e2eaf5';c.lineWidth=.7;c.setLineDash([]);
+    for(let x=Math.ceil(this.xMin);x<=this.xMax;x++){
+      if(x===0)continue;c.beginPath();c.moveTo(this.cx(x),this.pT);c.lineTo(this.cx(x),this.pT+this.H);c.stroke();
+    }
+    for(let y=Math.ceil(this.yMin);y<=this.yMax;y++){
+      if(y===0)continue;c.beginPath();c.moveTo(this.pL,this.cy(y));c.lineTo(this.pL+this.W,this.cy(y));c.stroke();
+    }
+  }
+  axes(){
+    const c=this.ctx;
+    const y0=this.cy(0),x0=this.cx(0);
+    const inY=y0>=this.pT&&y0<=this.pT+this.H;
+    const inX=x0>=this.pL&&x0<=this.pL+this.W;
+    const ay0=inY?y0:this.pT+this.H,ax0=inX?x0:this.pL;
+    c.strokeStyle='#334155';c.lineWidth=1.5;c.fillStyle='#334155';c.setLineDash([]);
+    if(inY){
+      c.beginPath();c.moveTo(this.pL,y0);c.lineTo(this.pL+this.W-6,y0);c.stroke();
+      c.beginPath();c.moveTo(this.pL+this.W,y0);c.lineTo(this.pL+this.W-10,y0-4);c.lineTo(this.pL+this.W-10,y0+4);c.closePath();c.fill();
+      c.fillStyle='#475569';c.font='12px Outfit,sans-serif';c.textAlign='center';c.fillText('x',this.pL+this.W+8,y0+4);
+    }
+    if(inX){
+      c.strokeStyle='#334155';c.fillStyle='#334155';
+      c.beginPath();c.moveTo(x0,this.pT+this.H);c.lineTo(x0,this.pT+6);c.stroke();
+      c.beginPath();c.moveTo(x0,this.pT);c.lineTo(x0-4,this.pT+10);c.lineTo(x0+4,this.pT+10);c.closePath();c.fill();
+      c.fillStyle='#475569';c.font='12px Outfit,sans-serif';c.fillText('y',x0,this.pT-6);
+    }
+    c.fillStyle='#64748b';c.font='10.5px Outfit,sans-serif';
+    for(let x=Math.ceil(this.xMin);x<=Math.floor(this.xMax);x++){
+      if(x===0)continue;const px=this.cx(x);
+      c.strokeStyle='#475569';c.lineWidth=1;
+      c.beginPath();c.moveTo(px,ay0-3);c.lineTo(px,ay0+3);c.stroke();
+      if(inY&&Math.abs(px-this.pL)>5&&Math.abs(px-(this.pL+this.W))>10){c.textAlign='center';c.fillText(x,px,ay0+14);}
+    }
+    for(let y=Math.ceil(this.yMin);y<=Math.floor(this.yMax);y++){
+      if(y===0)continue;const py=this.cy(y);
+      c.strokeStyle='#475569';c.lineWidth=1;
+      c.beginPath();c.moveTo(ax0-3,py);c.lineTo(ax0+3,py);c.stroke();
+      if(inX){c.textAlign='right';c.fillText(y,ax0-6,py+3);}
+    }
+    if(inX&&inY){c.textAlign='right';c.fillStyle='#64748b';c.fillText('0',x0-4,y0+12);}
+  }
+  plotSeg(fn,x1,x2,color,lw,steps){
+    steps=steps||400;lw=lw||2.5;
+    const c=this.ctx,dx=(x2-x1)/steps;
+    c.strokeStyle=color;c.lineWidth=lw;c.setLineDash([]);c.lineJoin='round';
+    let started=false;c.beginPath();
+    for(let i=0;i<=steps;i++){
+      const x=x1+i*dx;let y;
+      try{y=fn(x);}catch(e){break;}
+      if(!isFinite(y)||isNaN(y)){c.stroke();c.beginPath();started=false;continue;}
+      if(started&&Math.abs(y-(fn(x-dx)||0))>(this.yMax-this.yMin)*.9){c.stroke();c.beginPath();started=false;}
+      const px=this.cx(x),py=this.cy(y);
+      if(!started){c.moveTo(px,py);started=true;}else{c.lineTo(px,py);}
+    }
+    c.stroke();
+  }
+  plot(fn,color,lw){
+    const c=this.ctx,steps=1200,dx=(this.xMax-this.xMin)/steps;
+    lw=lw||2.5;c.strokeStyle=color;c.lineWidth=lw;c.setLineDash([]);c.lineJoin='round';
+    let started=false,prevY=null;c.beginPath();
+    for(let i=0;i<=steps;i++){
+      const x=this.xMin+i*dx;let y;
+      try{y=fn(x);}catch(e){c.stroke();c.beginPath();started=false;prevY=null;continue;}
+      if(!isFinite(y)||isNaN(y)){c.stroke();c.beginPath();started=false;prevY=null;continue;}
+      if(prevY!==null&&Math.abs(y-prevY)>(this.yMax-this.yMin)*.8){c.stroke();c.beginPath();started=false;}
+      const px=this.cx(x),py=this.cy(y);
+      if(!started){c.moveTo(px,py);started=true;}else{c.lineTo(px,py);}
+      prevY=y;
+    }
+    c.stroke();
+  }
+  dot(x,y,filled,color,r,lbl){
+    r=r||6;const c=this.ctx,px=this.cx(x),py=this.cy(y);
+    c.beginPath();c.arc(px,py,r,0,Math.PI*2);
+    if(filled){c.fillStyle=color;c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();}
+    else{c.fillStyle='#f8fbff';c.fill();c.strokeStyle=color;c.lineWidth=2.5;c.stroke();}
+    if(lbl){c.fillStyle='#1e293b';c.font='bold 11px Outfit,sans-serif';c.textAlign='left';c.fillText(lbl,px+9,py-5);}
+  }
+  asymV(v,color){
+    const c=this.ctx,x=this.cx(v);
+    if(x<this.pL-2||x>this.pL+this.W+2)return;
+    c.strokeStyle=color||'#f59e0b';c.lineWidth=1.8;c.setLineDash([8,5]);
+    c.beginPath();c.moveTo(x,this.pT);c.lineTo(x,this.pT+this.H);c.stroke();
+    c.setLineDash([]);
+    c.fillStyle=color||'#d97706';c.font='italic bold 11px Outfit,sans-serif';c.textAlign='center';
+    c.fillText('x='+v,x,this.pT+13);
+  }
+  asymH(v,color,lbl){
+    const c=this.ctx,y=this.cy(v);
+    if(y<this.pT-2||y>this.pT+this.H+2)return;
+    c.strokeStyle=color||'#f59e0b';c.lineWidth=1.8;c.setLineDash([8,5]);
+    c.beginPath();c.moveTo(this.pL,y);c.lineTo(this.pL+this.W,y);c.stroke();
+    c.setLineDash([]);
+    c.fillStyle=color||'#d97706';c.font='italic bold 11px Outfit,sans-serif';c.textAlign='right';
+    c.fillText(lbl||'y='+v,this.pL+this.W-4,y-5);
+  }
+  label(x,y,txt,color,align){
+    const c=this.ctx;c.fillStyle=color||'#1e293b';c.font='bold 11px Outfit,sans-serif';
+    c.textAlign=align||'left';c.fillText(txt,this.cx(x),this.cy(y));
+  }
+  minMarker(x,y,lbl){
+    // Marca el mínimo global: línea punteada al eje y + punto destacado
+    const c=this.ctx,px=this.cx(x),py=this.cy(y),x0=this.cx(0);
+    // Línea horizontal punteada desde el punto hasta el eje y
+    c.strokeStyle='#7c3aed';c.lineWidth=1.4;c.setLineDash([5,4]);
+    c.beginPath();c.moveTo(px,py);c.lineTo(x0,py);c.stroke();
+    // Línea vertical punteada desde el punto hasta el eje x
+    c.beginPath();c.moveTo(px,py);c.lineTo(px,this.cy(0));c.stroke();
+    c.setLineDash([]);
+    // Punto del mínimo (violeta, destacado)
+    c.beginPath();c.arc(px,py,7,0,Math.PI*2);
+    c.fillStyle='#7c3aed';c.fill();c.strokeStyle='#fff';c.lineWidth=2.5;c.stroke();
+    // Etiqueta con badge (fondo blanco) DEBAJO del punto para no pisar el eje ni la curva
+    if(lbl){
+      c.font='bold 10.5px Outfit,sans-serif';c.textAlign='center';
+      const tw=c.measureText(lbl).width, ly=py+20;
+      c.fillStyle='rgba(255,255,255,.92)';
+      if(c.roundRect){c.beginPath();c.roundRect(px-tw/2-5,ly-11,tw+10,16,5);c.fill();}
+      else{c.fillRect(px-tw/2-5,ly-11,tw+10,16);}
+      c.fillStyle='#5b21b6';c.fillText(lbl,px,ly);
+    }
+  }
+  minValueLabel(y,txt){
+    // Etiqueta del valor mínimo centrada sobre la línea punteada horizontal (zona libre bajo el eje)
+    const c=this.ctx,py=this.cy(y),x0=this.cx(0);
+    c.font='bold 12px JetBrains Mono,monospace';c.textAlign='center';
+    const tw=c.measureText(txt).width;
+    // Badge de fondo blanco centrado en el eje y, sobre la línea horizontal
+    c.fillStyle='rgba(255,255,255,.95)';
+    if(c.roundRect){c.beginPath();c.roundRect(x0-tw/2-8,py-10,tw+16,20,6);c.fill();}
+    else{c.fillRect(x0-tw/2-8,py-10,tw+16,20);}
+    // Borde sutil violeta
+    c.strokeStyle='#c4b5fd';c.lineWidth=1;
+    if(c.roundRect){c.beginPath();c.roundRect(x0-tw/2-8,py-10,tw+16,20,6);c.stroke();}
+    // Texto del valor
+    c.fillStyle='#6d28d9';c.fillText(txt,x0,py+4);
+  }
+  shade(fn,xa,xb,positive){
+    const c=this.ctx,y0=this.cy(0),steps=200,dx=(xb-xa)/steps;
+    c.save();c.beginPath();c.moveTo(this.cx(xa),y0);
+    for(let i=0;i<=steps;i++){
+      const x=xa+i*dx,y=fn(x);
+      if(!isFinite(y))continue;
+      c.lineTo(this.cx(x),this.cy(y));
+    }
+    c.lineTo(this.cx(xb),y0);c.closePath();
+    c.fillStyle=positive?'rgba(5,150,105,.14)':'rgba(220,38,38,.12)';c.fill();c.restore();
+  }
+}
+
+/* ══ GRÁFICO EJ1 — RECTA NUMÉRICA ══ */
+function drawEj1(){
+  const cv=document.getElementById('cv-ej1');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
+  const mx=40,my=H/2,xMin=-12,xMax=6;
+  const toX=v=>mx+(v-xMin)/(xMax-xMin)*(W-2*mx);
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2;ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(W-mx,my);ctx.stroke();
+  ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.moveTo(W-mx,my);ctx.lineTo(W-mx-8,my-4);ctx.lineTo(W-mx-8,my+4);ctx.closePath();ctx.fill();
+  const x1=toX(-8),x2=toX(2);
+  ctx.fillStyle='rgba(29,111,204,.09)';ctx.fillRect(x1,my-16,x2-x1,32);
+  ctx.strokeStyle='#1d6fcc';ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,my);ctx.lineTo(x2,my);ctx.stroke();
+  [x1,x2].forEach(px=>{
+    ctx.beginPath();ctx.arc(px,my,7,0,Math.PI*2);
+    ctx.fillStyle='#f8fbff';ctx.fill();ctx.strokeStyle='#1d6fcc';ctx.lineWidth=2.5;ctx.stroke();
+  });
+  for(let v=xMin;v<=xMax;v+=2){
+    const px=toX(v);
+    ctx.strokeStyle='#94a3b8';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(px,my-4);ctx.lineTo(px,my+4);ctx.stroke();
+    ctx.fillStyle=v===-8||v===2?'#1d6fcc':v===-3?'#7c3aed':'#64748b';
+    ctx.font=v===-8||v===2||v===-3?'bold 12px Outfit,sans-serif':'11px Outfit,sans-serif';
+    ctx.textAlign='center';ctx.fillText(v,px,my+17);
+  }
+  ctx.fillStyle='#1d6fcc';ctx.font='bold 12px Outfit,sans-serif';ctx.textAlign='center';
+  ctx.fillText('−8',toX(-8),my-18);ctx.fillText('2',toX(2),my-18);
+  ctx.fillStyle='#7c3aed';ctx.fillText('c=−3',toX(-3),my-32);
+  ctx.strokeStyle='#7c3aed';ctx.lineWidth=1;ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(toX(-3),my-24);ctx.lineTo(toX(-3),my);ctx.stroke();ctx.setLineDash([]);
+  const mid=(x1+x2)/2;
+  ctx.fillStyle='rgba(255,255,255,.9)';ctx.strokeStyle='#bfdbfe';ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(mid-65,my+24,130,20,5);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#1e40af';ctx.font='bold 12px JetBrains Mono,monospace';ctx.textAlign='center';
+  ctx.fillText('A = (−8 ; 2)',mid,my+38);
+}
+
+/* ══ GRÁFICO EJ2 — RECTA NUMÉRICA DOMINIO ══ */
+function drawEj2(){
+  const cv=document.getElementById('cv-ej2');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
+  const mx=40,my=H/2,xMin=-7,xMax=7;
+  const toX=v=>mx+(v-xMin)/(xMax-xMin)*(W-2*mx);
+  // Recta base
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(W-mx,my);ctx.stroke();
+  ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.moveTo(W-mx,my);ctx.lineTo(W-mx-8,my-4);ctx.lineTo(W-mx-8,my+4);ctx.closePath();ctx.fill();
+  // Segmentos del dominio: [−4, 2) y (2, +∞)
+  const xm4=toX(-4),x2=toX(2),xEnd=toX(xMax)-5;
+  ctx.strokeStyle='#059669';ctx.lineWidth=5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(xm4,my);ctx.lineTo(x2,my);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,my);ctx.lineTo(xEnd,my);ctx.stroke();
+  // Punto en −4: CERRADO (lleno, pertenece)
+  ctx.beginPath();ctx.arc(xm4,my,7,0,Math.PI*2);
+  ctx.fillStyle='#059669';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  // Punto en 2: ABIERTO (excluido)
+  ctx.beginPath();ctx.arc(x2,my,7,0,Math.PI*2);
+  ctx.fillStyle='#f8fbff';ctx.fill();ctx.strokeStyle='#dc2626';ctx.lineWidth=2.5;ctx.stroke();
+  // Cruz en x=2
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x2-5,my-5);ctx.lineTo(x2+5,my+5);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2+5,my-5);ctx.lineTo(x2-5,my+5);ctx.stroke();
+  // Marcas y etiquetas de enteros
+  for(let v=xMin;v<=xMax;v++){
+    const px=toX(v);ctx.strokeStyle='#94a3b8';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(px,my-4);ctx.lineTo(px,my+4);ctx.stroke();
+    if(Number.isInteger(v)){
+      ctx.fillStyle=v===-4?'#059669':v===2?'#dc2626':'#64748b';
+      ctx.font=v===-4||v===2?'bold 12px Outfit,sans-serif':'11px Outfit,sans-serif';
+      ctx.textAlign='center';ctx.fillText(v,px,my+17);
+    }
+  }
+  ctx.fillStyle='#059669';ctx.font='bold 12px Outfit,sans-serif';ctx.textAlign='center';ctx.fillText('−4 [',toX(-4),my-18);
+  ctx.fillStyle='#dc2626';ctx.fillText('2 ✗',toX(2),my-18);
+  const mid=toX(-.5);
+  ctx.fillStyle='rgba(255,255,255,.9)';ctx.strokeStyle='#a7f3d0';ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(mid-115,my+24,230,20,5);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#065f46';ctx.font='bold 12px JetBrains Mono,monospace';ctx.textAlign='center';
+  ctx.fillText('Dom(f) = [−4;2) ∪ (2;+∞)',mid,my+38);
+}
+
+/* ══ GRÁFICO EJ3 — PARÁBOLA CON HUECO ══ */
+function drawEj3(){
+  const g=new GP('cv-ej3',-8,6,-10,25);
+  g.clear();g.grid();g.axes();
+  // Parábola y = (x+3)(x+5) = x²+8x+15, con hueco en (4, 63) — fuera de rango
+  const fn=x=>(x+3)*(x+5);
+  // Curva en dos tramos (hueco en x=4, que cae en y=63 fuera del rango visible)
+  g.plotSeg(fn,-8,4,'#1d6fcc',2.8);
+  g.plotSeg(fn,4,6,'#1d6fcc',2.8);
+  // Puntos intersección eje x
+  g.dot(-3,0,true,'#f59e0b',7,'(−3; 0)');
+  g.dot(-5,0,true,'#f59e0b',7,'(−5; 0)');
+  // Intersección eje y
+  g.dot(0,15,true,'#0ea5e9',7,'(0; 15)');
+  // Hueco (fuera del rango visual, indicar con texto)
+  g.ctx.fillStyle='#7c3aed';g.ctx.font='bold 11px Outfit,sans-serif';g.ctx.textAlign='left';
+  g.ctx.fillText('Hueco en (4; 63) — fuera de vista',g.cx(-7.5),g.cy(22));
+  // Eje y label extra
+  g.label(-7.5,-7,'f(x) = (x+3)(x+5) con x≠4','#1d6fcc','left');
+}
+
+/* ══ GRÁFICO EJ4 — FUNCIÓN RACIONAL CON 2 AV ══ */
+function drawEj4(){
+  const g=new GP('cv-ej4',-8,8,-8,8);
+  g.clear();g.grid();g.axes();
+  // Asíntotas verticales en x=−1 y x=2, horizontal en y=1
+  g.asymV(-1,'#f59e0b');
+  g.asymV(2,'#f59e0b');
+  g.asymH(1,'#ef4444','y = 1 (asíntota horizontal)');
+  // Función en tres tramos (evitando las AV)
+  const fn=x=>(x*x-9)/(x*x-x-2);
+  g.plotSeg(fn,-8,-1.08, '#1d6fcc',2.5);
+  g.plotSeg(fn,-0.92,1.92,'#1d6fcc',2.5);
+  g.plotSeg(fn,2.08,8,   '#1d6fcc',2.5);
+  // Intersecciones eje x
+  g.dot(3,0,true,'#f59e0b',7,'(3; 0)');
+  g.dot(-3,0,true,'#f59e0b',7,'(−3; 0)');
+  // Intersección eje y: f(0) = 9/2 = 4.5
+  g.dot(0,4.5,true,'#0ea5e9',7,'(0; 9/2)');
+}
+
+/* ══ GRÁFICO EJ5 — POLINÓMICA GRADO 4 (ORIGINAL) ══ */
+function drawEj5Orig(){
+  const g=new GP('cv-ej5-orig',-2.7,2.7,-4,10);
+  g.clear();g.grid();g.axes();
+  // Grado 4 (par) bicuadrada: x⁴−5x²+4, ceros −2,−1,1,2, coef positivo → ambos extremos suben
+  const fn=x=> x**4 - 5*x**2 + 4;
+  g.plot(fn,'#1d6fcc',2.8);
+  g.dot(-2,0,true,'#f59e0b',6,'(−2; 0)');
+  g.dot(-1,0,true,'#f59e0b',6,'(−1; 0)');
+  g.dot(1,0,true,'#f59e0b',6,'(1; 0)');
+  g.dot(2,0,true,'#f59e0b',6,'(2; 0)');
+}
+
+/* ══ GRÁFICO EJ5 — CON ANÁLISIS ══ */
+function drawEj5(){
+  const g=new GP('cv-ej5',-2.7,2.7,-4,10);
+  const fn=x=> x**4 - 5*x**2 + 4;
+  g.clear();g.grid();g.axes();
+  // Zonas sombreadas (coinciden con el análisis: pos, neg, pos, neg, pos)
+  g.shade(fn,-2.7,-2,true);   // (−∞,−2) positiva
+  g.shade(fn,-2,-1,false);    // (−2,−1) negativa
+  g.shade(fn,-1,1,true);      // (−1,1) positiva
+  g.shade(fn,1,2,false);      // (1,2) negativa
+  g.shade(fn,2,2.7,true);     // (2,+∞) positiva
+  g.plot(fn,'#1d6fcc',2.8);
+  g.dot(-2,0,true,'#f59e0b',7,'x = −2');
+  g.dot(-1,0,true,'#f59e0b',7,'x = −1');
+  g.dot(1,0,true,'#f59e0b',7,'x = 1');
+  g.dot(2,0,true,'#f59e0b',7,'x = 2');
+  // Mínimo global EXACTO y = −9/4, en x = ±√(5/2) (dos puntos por simetría)
+  const xm=Math.sqrt(2.5);
+  g.minMarker(xm,-2.25,'');
+  g.minMarker(-xm,-2.25,'');
+  g.minValueLabel(-2.25,'mín = −9/4');
+}
+
+/* ══ INIT ══ */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('landing').style.display='flex';
+  setTimeout(()=>{drawEj1();drawEj2();drawEj3();drawEj4();drawEj5Orig();drawEj5();},200);
+});
+</script>
+</body>
+</html>
